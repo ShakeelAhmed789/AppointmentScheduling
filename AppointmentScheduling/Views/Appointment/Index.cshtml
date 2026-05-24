@@ -1,0 +1,20 @@
+﻿<div class="row">
+    <div class="container">
+        @if (User.IsInRole(AppointmentScheduling.Utility.Helper.Admin))
+        {
+            <div class="row mb-3 col-2" id="divDoctorList">
+                <label>Select Doctor</label>
+                @Html.DropDownList("doctorId", new SelectList(ViewBag.DoctorList, "Id", "Name"), new { @class="form-select select2",
+                @onchange= "onDoctorChange();"
+                })
+
+            </div>    
+        
+        }
+        <div id="calendar" ></div>
+
+    </div>
+
+</div>
+
+<partial name="_AddEditAppointment" />
