@@ -103,7 +103,14 @@ function onShowModal(obj, isEventDetail) {
 
         $("#lblPatientName").text(obj.patientName);
         $("#lblDoctorName").text(obj.doctorName);
-        $("#lblStatus").text(obj.status);
+      //  $("#lblStatus").text(obj.status);
+
+        if (obj.isDoctorApproved) {
+             $("#lblStatus").html('Approved');
+        }
+        else {
+             $("#lblStatus").html('Pending');
+        }
 
 
     }
